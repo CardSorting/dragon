@@ -1,0 +1,45 @@
+<!-- [LAYER: UI] Arcade page structure and accessible game controls. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101914">
+  <title>Snake — Little Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="arcade">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Little Arcade home"><span class="brand-icon">✳</span> little arcade</a>
+      <span class="edition"><span class="live-dot"></span> NO. 001 <span class="edition-divider">/</span> CLASSIC GAMES</span>
+    </header>
+
+    <section class="game-layout" aria-label="Snake game">
+      <div class="game-column">
+        <div class="intro"><p class="eyebrow">A LITTLE ARCADE CLASSIC</p><h1>Snake<span class="title-period">.</span></h1><p class="subtitle">One snack at a time.</p></div>
+        <div class="game-shell">
+          <div class="game-bar"><span><span class="status-dot" id="statusDot"></span><span id="gameStatus">READY TO PLAY</span></span><span class="power-status" id="powerStatus" aria-live="polite"></span><span class="level-label">LEVEL <b id="level">01</b></span><button class="audio-button" id="audioButton" type="button" aria-pressed="true" aria-label="Mute music and sound">♫ SOUND ON</button></div>
+          <div class="board-wrap">
+            <canvas id="game" width="600" height="600" aria-label="Snake game board" role="img"></canvas>
+            <div class="overlay" id="overlay"><div class="overlay-card"><span class="overlay-icon" id="overlayIcon">↗</span><p class="overlay-kicker" id="overlayKicker">READY WHEN YOU ARE</p><h2 id="overlayTitle">Let’s play.</h2><p class="overlay-copy" id="overlayCopy">Eat the dots. Don’t hit the walls<br>or your own tail.</p><button class="primary-button" id="startButton">Start game <span>→</span></button></div></div>
+          </div>
+          <div class="game-footer"><span><i class="keycap">↑</i><i class="keycap">←</i><i class="keycap">↓</i><i class="keycap">→</i> <span class="footer-label">to move</span></span><span class="footer-separator">·</span><span><i class="keycap keycap-wide">SPACE</i> <span class="footer-label">to pause</span></span><span class="footer-mobile">Swipe or use the arrows to move</span></div>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="score-card"><span class="card-label">YOUR SCORE</span><p class="score-number" id="score">000</p><div class="score-divider"></div><div class="best-row"><span>PERSONAL BEST</span><strong id="best">000</strong></div></div>
+        <div class="tip-card"><span class="tip-spark">✳</span><span class="card-label">A LITTLE TIP</span><p>Take your time.<br><strong>The snake won’t.</strong></p></div>
+        <div class="controls-note"><span class="card-label">HOW TO PLAY</span><p>Guide your snake to the glowing dots. In two-snake mode, use arrows for cyan and WASD for pink. Press Shift for a charged dash.</p><label class="card-label" for="difficulty">CHALLENGE</label><select class="difficulty-select" id="difficulty"><option value="calm">CALM · CLASSIC</option><option value="rush">RUSH · FASTER</option><option value="hazard">HAZARD · OBSTACLES</option><option value="nightmare">NIGHTMARE · ALL IN</option></select><button class="mode-button" id="playersButton" type="button" aria-pressed="false">1 SNAKE · SOLO</button><button class="mode-button" id="modeButton" type="button" aria-pressed="false"><span class="mode-indicator"></span><span><b>WARP EDGES</b><small id="modeLabel">OFF · CLASSIC WALLS</small></span><span class="mode-switch" aria-hidden="true"></span></button></div>
+        <div class="sidebar-bottom"><span class="mini-snake">〰</span> MADE FOR A LITTLE FUN</div>
+      </aside>
+    </section>
+    <footer class="page-footer"><span>TAKE A BREATH. TAKE A TURN.</span><span>BUILT FOR THE LOVE OF PLAY <span class="footer-heart">♥</span></span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
